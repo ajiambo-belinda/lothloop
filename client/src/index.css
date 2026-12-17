@@ -1,0 +1,31 @@
+@import "tailwindcss";
+
+@theme {
+  --color-clothloop-ivory: #f7f4ec;
+  --color-clothloop-surface: #fffefa;
+  --color-clothloop-forest: #355b46;
+  --color-clothloop-forest-hover: #294a38;
+  --color-clothloop-sage: #89957d;
+  --color-clothloop-terracotta: #b66f4a;
+  --color-clothloop-sand: #e5dccf;
+  --color-clothloop-ink: #26352d;
+}
+
+:root {
+  font-family: Inter, ui-sans-serif, system-ui, sans-serif;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+html {
+  min-width: 320px;
+  scroll-behavior: smooth;
+}
+
+body {
+  min-width: 320px;
+  min-height: 100vh;
+  margin: 0;
+}
