@@ -1,6 +1,7 @@
 import { BrowserRouter, Link, Route, Routes } from "react-router-dom";
 import { SiteFooter } from "./components/SiteFooter";
 import { SiteHeader } from "./components/SiteHeader";
+import { AboutPage } from "./pages/AboutPage";
 import { HomePage } from "./pages/HomePage";
 import { DiscoverPage } from "./pages/DiscoverPage";
 import { HowItWorksPage } from "./pages/HowItWorksPage";
@@ -26,6 +27,7 @@ export default function App() {
         <SiteHeader />
         <Routes>
           <Route path="/" element={<HomePage />} />
+          <Route path="/about" element={<AboutPage />} />
           <Route path="/occasions" element={<OccasionsPage />} />
           <Route path="/discover" element={<DiscoverPage />} />
           <Route path="/studio" element={<TryOnStudioPage />} />

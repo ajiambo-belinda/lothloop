@@ -61,26 +61,60 @@ export function TryOnStudioPage() {
     formData.append("consent", String(hasConsent));
 
     setIsSubmitting(true);
-    setStatusMessage("Creating your preview. This can take up to 2 minutes; keep this page open.");
+    setStatusMessage("Starting your preview. Keep this page open while Clothsy processes it.");
 
     try {
       const response = await fetch("/api/try-on", {
         method: "POST",
         body: formData,
       });
-      const data: { resultUrl?: unknown; error?: unknown } = await response.json();
+      const data: { jobId?: unknown; error?: unknown } = await response.json();
 
       if (!response.ok) {
         throw new Error(
           typeof data.error === "string" ? data.error : "The try-on request failed.",
         );
       }
-      if (typeof data.resultUrl !== "string") {
-        throw new Error("The server did not return a try-on image.");
+      if (typeof data.jobId !== "string") {
+        throw new Error("The server did not return a try-on status ID.");
       }
 
-      setResultUrl(data.resultUrl);
-      setStatusMessage("Your AI-generated try-on is ready.");
+      while (true) {
+        await new Promise<void>((resolve) => window.setTimeout(resolve, 3000));
+        const statusResponse = await fetch(
+          `/api/try-on/${encodeURIComponent(data.jobId)}`,
+        );
+        const statusData: {
+          status?: unknown;
+          resultUrl?: unknown;
+          error?: unknown;
+        } = await statusResponse.json();
+
+        if (!statusResponse.ok) {
+          throw new Error(
+            typeof statusData.error === "string"
+              ? statusData.error
+              : "The try-on status check failed.",
+          );
+        }
+        if (statusData.status === "pending") {
+          setStatusMessage("Clothsy is still creating your preview...");
+          continue;
+        }
+        if (
+          statusData.status === "success" &&
+          typeof statusData.resultUrl === "string"
+        ) {
+          setResultUrl(statusData.resultUrl);
+          setStatusMessage("Your AI-generated try-on is ready.");
+          break;
+        }
+        throw new Error(
+          typeof statusData.error === "string"
+            ? statusData.error
+            : "Clothsy could not complete this try-on.",
+        );
+      }
     } catch (error) {
       setStatusMessage(
         error instanceof TypeError
@@ -103,8 +137,8 @@ export function TryOnStudioPage() {
         Start with two photos.
       </h1>
       <p className="mt-3 max-w-xl text-sm leading-6 text-[#748076]">
-        Choose a photo of yourself and a garment photo. When you submit, the
-        server sends them to Clothsy to create your preview.
+        For best results, use a clear, full-body photo of one adult facing the
+        camera, plus a clear photo showing one garment.
       </p>
       <p className="mt-4 max-w-xl rounded-xl border border-clothloop-sand bg-clothloop-surface/80 px-4 py-3 text-sm leading-6 text-[#617064]">
         Your photos are sent to Clothsy for processing only after you submit.

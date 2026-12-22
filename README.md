@@ -10,9 +10,9 @@ client/   React pages and shared UI components
 server/   Express API; keeps the Clothsy key off the browser
 ```
 
-The client has separate routes for `/`, `/occasions`, `/discover`, `/studio`,
-and `/how-it-works`. Try-on selections and results are kept in the current
-browser session; there are no accounts or database.
+The client has separate routes for `/`, `/about`, `/occasions`, `/discover`,
+`/studio`, and `/how-it-works`. Try-on selections and results are kept in the
+current browser session; there are no accounts or database.
 
 ## Install
 

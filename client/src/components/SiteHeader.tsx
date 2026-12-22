@@ -25,6 +25,18 @@ export function SiteHeader() {
                   : "text-[#66736a] hover:text-clothloop-ink"
               }`
             }
+            to="/about"
+          >
+            About
+          </NavLink>
+          <NavLink
+            className={({ isActive }) =>
+              `rounded-full px-3 py-2 transition-colors sm:px-4 ${
+                isActive
+                  ? "bg-clothloop-sand text-clothloop-forest"
+                  : "text-[#66736a] hover:text-clothloop-ink"
+              }`
+            }
             to="/occasions"
           >
             Occasions
