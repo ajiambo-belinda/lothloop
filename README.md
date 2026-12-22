@@ -59,3 +59,18 @@ Open the URL Vite prints, usually `http://localhost:5173`.
 
 The try-on API requires adult-photo consent and accepts JPG or PNG images up to
 4 MB each. Clothsy result URLs are temporary.
+
+## Deploy on Render
+
+The root `render.yaml` configures one Node web service that builds the client
+and serves it through the Express server. To deploy:
+
+1. In Render, choose **New → Blueprint** and connect this GitHub repository.
+2. Keep the `CLOTHSY_API_KEY` value private when Render prompts for it; do not
+   add it to the repository.
+3. Wait for the deploy to finish, then open the Render URL and confirm
+   `/api/health` returns `{"status":"ok"}`.
+
+The free web service can sleep after 15 minutes without traffic and may take
+about a minute to wake. Try-on polling state is held in server memory, so a
+server restart during a pending try-on can interrupt that session.
